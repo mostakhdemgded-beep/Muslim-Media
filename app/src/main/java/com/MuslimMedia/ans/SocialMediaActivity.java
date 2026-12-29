@@ -1264,8 +1264,7 @@ public class SocialMediaActivity extends AppCompatActivity {
 			public boolean onRenderProcessGone(WebView view,
 					RenderProcessGoneDetail detail) {
 				telegramGuard.recordWebViewError("onRenderProcessGone",
-						"DidCrash=" + detail.didCrash()
-								+ "\nPriority=" + detail.rendererPriorityWaivedWhenNotVisible());
+						"DidCrash=" + detail.didCrash());
 				return true;
 			}
 
