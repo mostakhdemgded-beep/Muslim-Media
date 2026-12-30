@@ -252,7 +252,8 @@
       const conversation = document.querySelector(
         ".chat-info-container,.messages-container,.messages-list,.bubbles,.bubbles-inner,.MessageList"
       );
-      const state = home && !conversation ? "home" : "unknown";
+      const routeHash = String(location.hash || "");
+      const state = home && !conversation && !routeHash ? "home" : "unknown";
       if (state === "home") {
         if (checkingPeer) {
           scanGeneration++;
@@ -266,7 +267,6 @@
         return;
       }
       const routePath = String(location.pathname || "").toLowerCase();
-      const routeHash = String(location.hash || "");
       const hasLoginHash = !routeHash
         || /^#\/?(login|auth|qr|phone)(?:[/?].*)?$/i.test(routeHash);
       const telegramLoginRoute = (routePath === "/" || /^\/(a|k)\/?$/.test(routePath))

@@ -122,6 +122,10 @@ test("keeps a chat list blocked while an active conversation awaits channel revi
   ), [true, true]);
 });
 
+test("keeps a chat list blocked while a peer route is still loading", async () => {
+  assert.deepEqual(await visibilityMessages(null, "", "/k/", "#@channel", ".chat-list"), [true, true]);
+});
+
 test("does not treat a global top-bar account title as an active channel", async () => {
   const channelRequests = [];
   assert.deepEqual(await visibilityMessages(
