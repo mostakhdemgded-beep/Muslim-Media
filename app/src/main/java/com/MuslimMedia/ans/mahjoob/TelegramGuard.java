@@ -186,8 +186,8 @@ public final class TelegramGuard {
 				+ "scriptCount:document.scripts?document.scripts.length:0,"
 				+ "auth:!!document.querySelector('.auth-pages,.auth-page,.login-form,.phone-input,"
 				+ ".qr-container,input[type=\\\"tel\\\"]'),"
-				+ "conversation:!!document.querySelector('.topbar,.chat-info-container,"
-				+ ".messages-container,.messages-list,.bubbles')});})()",
+				+ "conversation:!!document.querySelector('.messages-container,.messages-list,"
+				+ ".bubbles,.bubbles-inner,.MessageList')});})()",
 				value -> {
 					String snapshot = value == null ? "{}" : value;
 					String url = safeTelegramUrl(telegramWebView.getUrl());
@@ -211,10 +211,12 @@ public final class TelegramGuard {
 				+ "var path=(location.pathname||'').toLowerCase();"
 				+ "var hash=String(location.hash||'');"
 				+ "var peer=false;"
+				+ "var activeConversation=!!document.querySelector("
+				+ "\".messages-container,.messages-list,.bubbles,.bubbles-inner,.MessageList\");"
 				+ "var peerSelectors=['.chat-info .peer-title','.chat-info-container .peer-title',"
 				+ "'.profile-content .peer-title','#column-center .chat-info .peer-title',"
 				+ "'.topbar .user-title','.ChatInfo .peer-title','[data-testid=\"chat-info\"] .peer-title'];"
-				+ "for(var i=0;i<peerSelectors.length;i++){var node=document.querySelector(peerSelectors[i]);"
+				+ "for(var i=0;activeConversation&&i<peerSelectors.length;i++){var node=document.querySelector(peerSelectors[i]);"
 				+ "if(node&&(node.innerText||node.textContent||'').trim()){peer=true;break;}}"
 				+ "var auth=document.querySelector("
 				+ "\".auth-pages,.auth-page,.authPages,.authPage,.page-auth,.auth-form,"

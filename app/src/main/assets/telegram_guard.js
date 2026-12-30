@@ -70,6 +70,12 @@
     ];
   }
 
+  function hasActiveConversation() {
+    return !!document.querySelector(
+      ".messages-container,.messages-list,.bubbles,.bubbles-inner,.MessageList"
+    );
+  }
+
   function isAuthenticationScreen() {
     if (document.querySelector(
       ".auth-pages,.auth-page,.authPages,.authPage,.page-auth,.auth-form,"
@@ -94,6 +100,7 @@
   }
 
   function getPeer() {
+    if (!hasActiveConversation()) return null;
     const title = channelSelectors().map(selector => document.querySelector(selector))
       .find(node => node && (node.innerText || node.textContent).trim());
     if (!title) return null;
