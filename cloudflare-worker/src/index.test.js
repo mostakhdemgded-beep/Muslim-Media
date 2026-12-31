@@ -146,6 +146,37 @@ test("enforces the per-IP request limit before calling Gemini", async () => {
   assert.equal(geminiCalled, false);
 });
 
+test("returns a privacy-safe D1 stage when channel record lookup fails", async () => {
+  const token = await makeToken();
+  const response = await worker.fetch(new Request("https://example.workers.dev", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      operation: "channel",
+      channelId: "@examplechannel",
+      name: "Example",
+      avatarUrl: "",
+      identity: "women"
+    })
+  }), {
+    FIREBASE_PROJECT_ID: "test-project",
+    GEMINI_API_URL: "https://generativelanguage.googleapis.com/v1beta/models/model:generateContent",
+    GEMINI_API_KEY: "test-key",
+    RATE_LIMIT_HMAC_KEY: "test-rate-limit-key",
+    DB: {
+      prepare(sql) {
+        if (sql.includes("request_limits")) {
+          return { bind() { return { async first() { return { request_count: 1 }; } }; } };
+        }
+        throw new Error("D1 unavailable");
+      }
+    }
+  });
+  const result = await response.json();
+  assert.equal(response.status, 503);
+  assert.equal(result.stage, "d1-channel-read");
+});
+
 test("stores suspicious channels as pending and keeps them blocked", async () => {
   const token = await makeToken();
   geminiResult = {

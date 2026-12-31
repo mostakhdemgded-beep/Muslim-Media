@@ -550,7 +550,11 @@ public final class TelegramGuard {
 						}
 						String status = result.has("status") && result.get("status").isJsonPrimitive()
 								? result.get("status").getAsString() : "unknown";
-						lastModerationStage = "worker-result-" + status;
+						String stage = result.has("stage") && result.get("stage").isJsonPrimitive()
+								? result.get("stage").getAsString() : "";
+						lastModerationStage = stage.isEmpty()
+								? "worker-result-" + status
+								: "worker-stage-" + stage;
 					}
 				} catch (Exception failure) {
 					result = new JsonObject();
