@@ -157,19 +157,28 @@
 
   function makeRequest(method, args) {
     return new Promise(resolve => {
-      if (!nativeBridge || typeof nativeBridge.postMessage !== "function") return resolve(null);
+      if (!nativeBridge || typeof nativeBridge.postMessage !== "function") {
+        sendNative("diagnostic", { state: "channel-bridge-missing" });
+        resolve(null);
+        return;
+      }
       const id = "tg_" + (++serial) + "_" + Date.now();
       const timer = setTimeout(() => {
         pending.delete(id);
+        sendNative("diagnostic", { state: "channel-request-timeout" });
         resolve(null);
       }, 25000);
       pending.set(id, result => {
         clearTimeout(timer);
         resolve(result);
       });
+      if (method === "channel") {
+        sendNative("diagnostic", { state: "channel-request-sent" });
+      }
       if (!sendNative(method, Object.assign({ id }, args))) {
         clearTimeout(timer);
         pending.delete(id);
+        sendNative("diagnostic", { state: "channel-bridge-missing" });
         resolve(null);
       }
     });
